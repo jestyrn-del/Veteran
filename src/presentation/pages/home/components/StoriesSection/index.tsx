@@ -62,11 +62,11 @@ function useStoryAccordion(stories: StoryEntity[]) {
 
   useEffect(() => {
     setOpenedTitle((currentTitle) => {
-      if (stories.length === 0) {
+      if (!currentTitle) {
         return ''
       }
 
-      return currentTitle && stories.some((story) => story.title === currentTitle) ? currentTitle : ''
+      return stories.some((story) => story.title === currentTitle) ? currentTitle : ''
     })
   }, [stories])
 

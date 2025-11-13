@@ -3,6 +3,7 @@ import cover2 from './assets/2-blog.png'
 import cover3 from './assets/3-blog.png'
 import cover4 from './assets/4-blog.png'
 import cover5 from './assets/5-blog.png'
+// import slideFallback from './assets/image.png'
 
 export type NewsContentBlock =
   | { type: 'paragraph'; text: string }
@@ -848,5 +849,5 @@ export const NEWS_ITEMS: NewsItem[] = [
         text: 'В ближайшие 5 лет интеграция IT‑решений станет не преимуществом, а обязательным условием конкурентоспособности медицинских учреждений.',
       },
     ],
-  }
+  },
 ]
