@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 interface ContactsSectionProps {
   className?: string
   contentClassName?: string
@@ -64,7 +66,14 @@ export function ContactsSection({ className, contentClassName, compact = false }
             </div>
 
             <div>
-              <p className="font-semibold text-white">ООО «Ветеран. БПС»</p>
+              <p>
+                <Link
+                  to="/companies/bps"
+                  className="font-semibold text-white transition hover:text-highlight hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+                >
+                  ООО «Ветеран. БПС»
+                </Link>
+              </p>
               <p>ИНН/КПП: 6166134867 / 616601001</p>
               <p>ОГРН: 1266100013475</p>
             </div>

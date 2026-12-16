@@ -7,6 +7,7 @@ import { CompanyProtectionOfInterestsPage } from '../../presentation/pages/compa
 import { CompanyTrainingCenterPage } from '../../presentation/pages/companyTrainingCenter'
 import { CompanySystemsEngineeringPage } from '../../presentation/pages/companySystemsEngineering'
 import { CompanyDigitalSolutionsPage } from '../../presentation/pages/companyDigitalSolutions'
+import { CompanyBpsPage } from '../../presentation/pages/companyBps'
 import { NewsPage } from '../../presentation/pages/news'
 
 export function AppRouter() {
@@ -20,6 +21,7 @@ export function AppRouter() {
       <Route path="/companies/rights-protection" element={<CompanyProtectionOfInterestsPage />} />
       <Route path="/companies/training-center" element={<CompanyTrainingCenterPage />} />
       <Route path="/companies/digital-solutions" element={<CompanyDigitalSolutionsPage />} />
+      <Route path="/companies/bps" element={<CompanyBpsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

@@ -62,7 +62,7 @@ const companies: Company[] = [
   {
     name: 'ООО «Ветеран. БПС»',
     description: 'В активном запуске',
-    slug: 'training-center',
+    slug: 'bps',
     status: 'coming-soon',
     icon: trainingCenterIcon,
   },
@@ -72,7 +72,7 @@ const companyRouteMap: Record<string, string> = {
   'information-systems': '/companies/information-systems',
   'system-engineering': '/companies/system-engineering',
   'digital-solutions': '/companies/digital-solutions',
-  'training-center': '/companies/training-center',
+  bps: '/companies/bps',
 }
 
 export function GroupSection() {
@@ -111,14 +111,14 @@ export function GroupSection() {
                 onClick={handleLinkClick(targetHref)}
                 className={`group block border-b border-highlight/15 ${itemRadius} last:border-b-0 ${
                   isComingSoon
-                    ? 'cursor-default'
+                    ? 'hover:bg-highlight/5'
                     : 'hover:bg-gradient-to-r hover:from-highlight/15 hover:via-highlight/5 hover:to-transparent'
                 } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight/80 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-section`}
               >
                 <article
                   className={`flex items-center justify-between gap-6 ${itemRadius} px-6 py-6 transition ${
                     isComingSoon
-                      ? 'bg-surface-base/35 text-white/60 border border-white/10'
+                      ? 'border border-white/10 bg-surface-base/35 text-white/60 group-hover:border-highlight/40 group-hover:bg-surface-base/50'
                       : 'border border-transparent bg-surface-base text-white group-hover:border-highlight group-hover:bg-surface-base/80 group-hover:text-white group-hover:shadow-[0_18px_45px_-25px_rgba(0,0,0,0.8)]'
                   }`}
                 >
@@ -160,7 +160,7 @@ export function GroupSection() {
                   <div
                     className={`flex shrink-0 items-center justify-center rounded-full border p-3 transition ${
                       isComingSoon
-                        ? 'border-white/15 text-white/25'
+                        ? 'border-white/15 text-white/25 group-hover:border-highlight/40 group-hover:text-highlight'
                         : 'border-highlight/40 text-highlight group-hover:border-highlight group-hover:text-white'
                     }`}
                   >

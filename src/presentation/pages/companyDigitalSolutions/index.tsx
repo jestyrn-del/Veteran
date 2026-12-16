@@ -3,7 +3,6 @@ import { useScrollToHash } from '../../hooks/useScrollToHash'
 import { AboutSection } from './components/AboutSection'
 import { ConclusionSection } from './components/ConclusionSection'
 import { TopSection } from './components/TopSection'
-import './assets/inter.css'
 
 export function CompanyDigitalSolutionsPage() {
   useScrollToHash()
