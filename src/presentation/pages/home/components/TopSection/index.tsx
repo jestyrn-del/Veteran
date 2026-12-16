@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import type { MouseEvent } from 'react'
+import { Link } from "react-router-dom";
 import { TopSectionView } from '../../../../components/TopSectionView'
 import heroBackground from './assets/image.png'
 import logo from './assets/logo.svg'
@@ -57,9 +58,18 @@ export function TopSection() {
         className="home-top-section bg-surface-section"
         contentClassName="-translate-y-[25%] md:translate-y-0"
         logo={
-          <div className="flex h-[46px] w-[160px] items-center justify-center">
-            <img src={logo} alt="Ветеран. Группа компаний" className="h-full w-auto" />
-          </div>
+          <Link
+            to="/"
+            aria-label="Перейти на главную страницу"
+            className={`flex h-[46px] w-[160px] items-center
+              justify-center cursor-pointer`}
+          >
+            <img
+              src={logo}
+              alt="Ветеран. Группа компаний"
+              className="h-full w-auto"
+            />
+          </Link>
         }
       />
     </div>
