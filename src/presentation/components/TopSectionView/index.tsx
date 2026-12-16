@@ -40,7 +40,6 @@ export interface TopSectionViewProps {
   backHref?: string
   backLabel?: string
   compact?: boolean
-  backgroundDecoration?: ReactNode
   logo?: ReactNode
   navItems?: HeroNavItem[]
   badge?: HeroBadge
@@ -190,7 +189,6 @@ export function TopSectionView({
   backHref = '/',
   backLabel = '← Назад',
   compact = false,
-  backgroundDecoration,
   logo,
   navItems,
   badge,
@@ -285,10 +283,9 @@ export function TopSectionView({
         </div>
       ) : null}
       <div className={overlayClasses} />
-      {backgroundDecoration}
       <div className={mergeClassNames(
         'relative mx-auto flex w-full flex-col px-6',
-        compact ? 'min-h-[600px] max-w-screen-2xl pb-16 pt-7 sm:min-h-[640px] lg:min-h-[720px] lg:px-10' : 'min-h-screen max-w-6xl py-10 lg:px-12 lg:py-14',
+        compact ? 'min-h-[600px] max-w-screen-2xl pb-16 pt-7 sm:min-h-[640px] lg:min-h-[709px] lg:px-10 lg:pt-[18px]' : 'min-h-screen max-w-6xl py-10 lg:px-12 lg:py-14',
         containerClassName
       )}>
         <HeroNavigation
@@ -359,7 +356,7 @@ export function TopSectionView({
         ) : null}
 
         {compact ? backButton : null}
-        <div className={compact ? 'mt-14 lg:ml-[103px] lg:mt-[82px]' : 'mt-12 flex flex-1 items-center'}>
+        <div className={compact ? 'mt-14 lg:ml-[103px] lg:mt-20' : 'mt-12 flex flex-1 items-center'}>
           <div className={mergeClassNames('flex w-full flex-col gap-12 lg:flex-row lg:items-center lg:gap-24', contentClassName)}>
             <div className={compact ? 'w-full max-w-[536px] space-y-8 text-[#f9f9f9]' : 'w-full space-y-8 text-white lg:basis-[70%] lg:max-w-[70%]'}>
               {compact ? null : backButton}

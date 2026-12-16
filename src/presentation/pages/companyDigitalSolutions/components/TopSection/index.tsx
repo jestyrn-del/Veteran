@@ -29,14 +29,7 @@ export function TopSection() {
       backgroundImage={heroBackground}
       backgroundPosition="right center"
       className="bg-surface-section"
-      overlayClassName="bg-[linear-gradient(119.32deg,#4f5a4a_35.09%,rgba(79,90,74,0.65)_105.37%)] lg:bg-[linear-gradient(119.32deg,#4f5a4a_35.09%,rgba(79,90,74,0)_105.37%)]"
-      backgroundDecoration={(
-        <img
-          src={`${import.meta.env.BASE_URL}logo.svg`}
-          alt=""
-          className="pointer-events-none absolute right-[7%] top-[66px] hidden w-[min(32vw,411px)] opacity-40 mix-blend-overlay lg:block"
-        />
-      )}
+      overlayClassName="bg-[linear-gradient(135.27deg,#4f5a4a_35.09%,rgba(79,90,74,0.65)_105.37%)] lg:bg-[linear-gradient(135.27deg,#4f5a4a_35.09%,rgba(79,90,74,0)_105.37%)]"
       showBackButton
       backHref="/#group"
       backLabel="назад"
