@@ -19,7 +19,7 @@ export function ContactsSection({ className, contentClassName }: ContactsSection
             >
               8-919-899-35-08
             </a>
-            <p className="mt-6 body-text">Email</p>
+            <p className="mt-6 body-text">E-mail</p>
             <a href="mailto:ceo@gk-veteran.ru" className="mt-2 block text-lg font-semibold text-highlight">
               ceo@gk-veteran.ru
             </a>
