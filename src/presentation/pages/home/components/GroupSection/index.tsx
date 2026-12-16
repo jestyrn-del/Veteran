@@ -53,14 +53,14 @@ const companies: Company[] = [
     icon: systemEngineeringIcon,
   },
   {
-    name: 'ООО «Ветеран. Цифровые решения',
+    name: 'ООО «Ветеран. Цифровые решения»',
     description:
       'Комплексная разработка сайтов, дизайна и контроль реализации мобильных приложений',
     slug: 'rights-protection',
     icon: rightsProtectionIcon,
   },
   {
-    name: 'Учебный центр',
+    name: 'ООО «Ветеран. БПС»',
     description: 'В активном запуске',
     slug: 'training-center',
     status: 'coming-soon',
