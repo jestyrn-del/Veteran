@@ -108,7 +108,7 @@ const OUTSOURCING_CARDS: OutsourcingCard[] = [
       </>
     ),
     highlight: true,
-    footer: 'Стоимость 3000р/час',
+    footer: 'Стоимость 3500р/час',
   },
 ]
 
