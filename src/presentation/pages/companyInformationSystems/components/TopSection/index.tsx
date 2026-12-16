@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import type { MouseEvent } from 'react'
 import { Link } from "react-router-dom";
 import { TopSectionView, type HeroActionItem, type HeroNavItem } from '../../../../components/TopSectionView'
-import heroBackground from './assets/image.png'
+import heroBackground from '../../../../../shared/assets/web-development-cover.png'
 import logo from './assets/logo.svg'
 import oneCLogo from './assets/oneCLogo.svg'
 

@@ -63,6 +63,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+        inter: ['"Inter"', '"Manrope"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'glow': '0 0 0 1px rgba(255, 220, 175, 0.2), 0 20px 45px -20px rgba(0,0,0,0.8)',

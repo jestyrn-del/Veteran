@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 import { Link } from "react-router-dom";
 import { TopSectionView } from '../../../../components/TopSectionView'
 import heroBackground from './assets/image.png'
-import logo from './assets/logo.svg'
+import logo from '../../../../../shared/assets/veteran-logo.svg'
 
 export function TopSection() {
   const scrollToAnchor = useCallback(

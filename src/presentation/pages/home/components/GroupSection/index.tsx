@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import oneCLogoIcon from './assets/oneCLogo.svg'
 import systemEngineeringIcon from './assets/system-engineering.svg'
-import rightsProtectionIcon from './assets/rights-protection.svg'
+import digitalSolutionsIcon from './assets/digital-solutions.svg'
 import trainingCenterIcon from './assets/training-center.svg'
 import { useLoading } from '../../../../../app/providers/loadingContext'
 
@@ -56,8 +56,8 @@ const companies: Company[] = [
     name: 'ООО «Ветеран. Цифровые решения»',
     description:
       'Комплексная разработка сайтов, дизайна и контроль реализации мобильных приложений',
-    slug: 'rights-protection',
-    icon: rightsProtectionIcon,
+    slug: 'digital-solutions',
+    icon: digitalSolutionsIcon,
   },
   {
     name: 'ООО «Ветеран. БПС»',
@@ -71,7 +71,7 @@ const companies: Company[] = [
 const companyRouteMap: Record<string, string> = {
   'information-systems': '/companies/information-systems',
   'system-engineering': '/companies/system-engineering',
-  'rights-protection': '/companies/rights-protection',
+  'digital-solutions': '/companies/digital-solutions',
   'training-center': '/companies/training-center',
 }
 
@@ -107,6 +107,7 @@ export function GroupSection() {
               <Link
                 key={company.slug}
                 to={targetHref}
+                aria-labelledby={`company-${company.slug}`}
                 onClick={handleLinkClick(targetHref)}
                 className={`group block border-b border-highlight/15 ${itemRadius} last:border-b-0 ${
                   isComingSoon
@@ -140,6 +141,7 @@ export function GroupSection() {
                     </div>
                     <div>
                       <h3
+                        id={`company-${company.slug}`}
                         className={`text-lg font-semibold ${
                           isComingSoon ? 'text-white/75' : 'text-white'
                         }`}

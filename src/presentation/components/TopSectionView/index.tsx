@@ -39,6 +39,8 @@ export interface TopSectionViewProps {
   showBackButton?: boolean
   backHref?: string
   backLabel?: string
+  compact?: boolean
+  backgroundDecoration?: ReactNode
   logo?: ReactNode
   navItems?: HeroNavItem[]
   badge?: HeroBadge
@@ -55,12 +57,14 @@ function HeroNavigation({
   logo,
   navItems = [],
   className,
+  compact,
   onMenuToggle,
   isMenuOpen,
 }: {
   logo?: ReactNode
   navItems?: HeroNavItem[]
   className?: string
+  compact: boolean
   onMenuToggle?: () => void
   isMenuOpen?: boolean
 }) {
@@ -69,7 +73,11 @@ function HeroNavigation({
   }
 
   return (
-    <nav className={mergeClassNames('flex items-center justify-between text-sm text-white/80', className)}>
+    <nav className={mergeClassNames(
+      'flex items-center justify-between',
+      compact ? 'text-[15px] leading-[18px] text-white' : 'text-sm text-white/80',
+      className
+    )}>
       {logo ? <div className="flex items-center">{logo}</div> : <span />}
       {navItems.length > 0 ? (
         <div className="ml-auto flex items-center gap-3">
@@ -95,7 +103,7 @@ function HeroNavigation({
               )}
             </button>
           ) : null}
-          <ul className="hidden items-center gap-8 font-medium lg:flex">
+          <ul className={mergeClassNames('hidden items-center font-medium lg:flex', compact ? 'gap-12' : 'gap-8')}>
             {navItems.map((item) => (
               <li key={item.label}>
                 <a
@@ -134,7 +142,7 @@ function HeroBadgeView({ badge }: { badge?: HeroBadge }) {
   )
 }
 
-function HeroActions({ actions = [] }: { actions?: HeroActionItem[] }) {
+function HeroActions({ actions = [], compact }: { actions?: HeroActionItem[]; compact: boolean }) {
   if (actions.length === 0) {
     return null
   }
@@ -143,11 +151,16 @@ function HeroActions({ actions = [] }: { actions?: HeroActionItem[] }) {
     <div className="flex flex-wrap items-center gap-4">
       {actions.map((action) => {
         const variant = action.variant ?? 'primary'
-        const baseClasses =
-          'inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer'
+        const baseClasses = mergeClassNames(
+          'inline-flex cursor-pointer items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+          compact ? 'min-h-12 px-[30px] text-[15px] font-medium leading-[18px]' : 'px-7 py-3 text-sm font-semibold'
+        )
         const variantClasses =
           variant === 'primary'
-            ? 'border border-white/15 bg-white text-text-contrast shadow-[0_15px_45px_-25px_rgba(0,0,0,0.45)] hover:bg-highlight hover:text-text-contrast focus-visible:ring-white/60 focus-visible:ring-offset-transparent'
+            ? mergeClassNames(
+              'border border-white/15 hover:bg-highlight hover:text-text-contrast focus-visible:ring-white/60 focus-visible:ring-offset-transparent',
+              compact ? 'bg-[#f9f9f9] text-surface-base' : 'bg-white text-text-contrast shadow-[0_15px_45px_-25px_rgba(0,0,0,0.45)]'
+            )
             : 'border border-white/25 bg-transparent text-white hover:border-white/60 focus-visible:ring-white/60 focus-visible:ring-offset-transparent'
 
         return (
@@ -176,6 +189,8 @@ export function TopSectionView({
   showBackButton,
   backHref = '/',
   backLabel = '← Назад',
+  compact = false,
+  backgroundDecoration,
   logo,
   navItems,
   badge,
@@ -230,9 +245,27 @@ export function TopSectionView({
     overlayClassName
   )
 
+  const backButton = showBackButton ? (
+    <button
+      type="button"
+      onClick={handleBackClick}
+      className={mergeClassNames(
+        'inline-flex items-center transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
+        compact ? 'mt-5 self-start gap-2 text-[15px] leading-[18px] text-white' : 'text-xs font-semibold uppercase tracking-[0.45em] text-white/70'
+      )}
+    >
+      {compact ? (
+        <svg aria-hidden="true" viewBox="0 0 8 10" className="h-[10px] w-2" fill="none" stroke="currentColor" strokeWidth="1.3">
+          <path d="M6.5 1 2 5l4.5 4" />
+        </svg>
+      ) : null}
+      {backLabel}
+    </button>
+  ) : null
+
   return (
     <header
-      className={mergeClassNames('relative min-h-screen overflow-hidden text-white', className)}
+      className={mergeClassNames('relative overflow-hidden text-white', !compact && 'min-h-screen', className)}
       style={{
         backgroundColor: backgroundColor ?? undefined,
         ...(backgroundImage
@@ -245,16 +278,24 @@ export function TopSectionView({
           : {}),
       }}
     >
-      <div className="absolute inset-0">
-        <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-white/5 blur-[140px]" />
-        <div className="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-highlight/20 blur-[190px]" />
-      </div>
+      {!compact ? (
+        <div className="absolute inset-0">
+          <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-white/5 blur-[140px]" />
+          <div className="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-highlight/20 blur-[190px]" />
+        </div>
+      ) : null}
       <div className={overlayClasses} />
-      <div className={`relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 py-10 lg:px-12 lg:py-14 ${containerClassName ?? ''}`.trim()}>
+      {backgroundDecoration}
+      <div className={mergeClassNames(
+        'relative mx-auto flex w-full flex-col px-6',
+        compact ? 'min-h-[600px] max-w-screen-2xl pb-16 pt-7 sm:min-h-[640px] lg:min-h-[720px] lg:px-10' : 'min-h-screen max-w-6xl py-10 lg:px-12 lg:py-14',
+        containerClassName
+      )}>
         <HeroNavigation
           logo={logo}
           navItems={navItems}
           className={navigationClassName}
+          compact={compact}
           onMenuToggle={hasNavItems ? handleToggleMenu : undefined}
           isMenuOpen={isMenuOpen}
         />
@@ -275,6 +316,9 @@ export function TopSectionView({
               )}
               role="dialog"
               aria-modal="true"
+              aria-label="Навигация"
+              aria-hidden={!isMenuOpen}
+              inert={!isMenuOpen}
             >
               <div className="flex items-center justify-between">
                 {logo ? <div className="flex items-center">{logo}</div> : <span className="text-sm font-semibold uppercase text-white/70">Меню</span>}
@@ -314,32 +358,25 @@ export function TopSectionView({
           </>
         ) : null}
 
-        <div className="mt-12 flex flex-1 items-center">
+        {compact ? backButton : null}
+        <div className={compact ? 'mt-14 lg:ml-[103px] lg:mt-[82px]' : 'mt-12 flex flex-1 items-center'}>
           <div className={mergeClassNames('flex w-full flex-col gap-12 lg:flex-row lg:items-center lg:gap-24', contentClassName)}>
-            <div className="w-full space-y-8 text-white lg:basis-[70%] lg:max-w-[70%]">
-              {showBackButton ? (
-                <button
-                  type="button"
-                  onClick={handleBackClick}
-                  className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.45em] text-white/70 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-                >
-                  {backLabel}
-                </button>
-              ) : null}
+            <div className={compact ? 'w-full max-w-[536px] space-y-8 text-[#f9f9f9]' : 'w-full space-y-8 text-white lg:basis-[70%] lg:max-w-[70%]'}>
+              {compact ? null : backButton}
 
-              <div className="space-y-6">
+              <div className={compact ? 'space-y-8' : 'space-y-6'}>
                 <HeroBadgeView badge={badge} />
-                <h1 className="text-xl font-semibold uppercase leading-tight text-white sm:text-[2.5rem]">
+                <h1 className={compact ? 'text-[clamp(22px,6.65vw,26px)] font-bold leading-[34px] sm:text-[30px] sm:leading-10' : 'text-xl font-semibold uppercase leading-tight text-white sm:text-[2.5rem]'}>
                   {typeof title === 'string' ? <>{title}</> : title}
                 </h1>
                 {description ? (
-                  <div className="body-text max-w-xl text-base text-white/85 sm:text-lg">
+                  <div className={compact ? 'text-[15px] font-medium leading-[25px]' : 'body-text max-w-xl text-base text-white/85 sm:text-lg'}>
                     {typeof description === 'string' ? <>{description}</> : description}
                   </div>
                 ) : null}
               </div>
 
-              <HeroActions actions={actions} />
+              <HeroActions actions={actions} compact={compact} />
               {contentFooter}
             </div>
           </div>
