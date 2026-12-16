@@ -1,7 +1,7 @@
 import { Link, useHref, useLinkClickHandler } from 'react-router-dom'
 import { TopSectionView, type HeroActionItem, type HeroNavItem } from '../../../../components/TopSectionView'
-import heroBackground from '../../../../../shared/assets/web-development-cover.png'
 import logo from '../../../../../shared/assets/veteran-logo.svg'
+import heroBackground from './assets/hero-background.svg'
 
 const actions: HeroActionItem[] = [{ label: 'подробнее', href: '#about-company' }]
 
@@ -27,8 +27,8 @@ export function TopSection() {
       )}
       description="Предлагаем комплексные услуги в области веб-разработки и брендинга: создание сайтов под ключ, разработку фирменного стиля, проектирование пользовательских сценариев и подготовку бренд-гайдлайнов. Мы обеспечиваем визуальную целостность, техническую надёжность и масштабируемость решений, помогая бизнесу выстраивать коммуникацию с аудиторией."
       backgroundImage={heroBackground}
-      backgroundPosition="right center"
-      className="bg-surface-section"
+      backgroundPosition="var(--hero-background-position, 65% center)"
+      className="bg-surface-section lg:[--hero-background-position:center_max(-10px,100%)]"
       overlayClassName="bg-[linear-gradient(135.27deg,#4f5a4a_35.09%,rgba(79,90,74,0.65)_105.37%)] lg:bg-[linear-gradient(135.27deg,#4f5a4a_35.09%,rgba(79,90,74,0)_105.37%)]"
       showBackButton
       backHref="/#group"
