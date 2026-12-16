@@ -48,10 +48,30 @@ export function ContactsSection({ className, contentClassName }: ContactsSection
               <p>ИНН/КПП: 6166133197 / 616601001</p>
               <p>ОГРН: 1256100017843</p>
             </div>
+
+            <div>
+              <p className="font-semibold text-white">ООО «Ветеран. БПС»</p>
+              <p>ИНН/КПП: 6166134867 / 616601001</p>
+              <p>ОГРН: 1266100013475</p>
+            </div>
           </div>
         </div>
 
-        <p className="mt-10 text-xs text-white/40">© {currentYear} ГК «Ветеран». Все права защищены.</p>
+        <div className="mt-10 flex items-center justify-between gap-6 text-xs text-white/40">
+          <p>
+            © {currentYear} ГК «Ветеран». Все права защищены.
+          </p>
+
+          <p>
+            Политика конфиденциальности
+          </p>
+
+          <p>
+            Сайт не является публичной офертой
+            <br />
+            и носит информационный характер
+          </p>
+        </div>
       </div>
     </footer>
   )
