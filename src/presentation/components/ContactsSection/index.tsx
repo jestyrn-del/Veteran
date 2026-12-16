@@ -35,6 +35,12 @@ export function ContactsSection({ className, contentClassName }: ContactsSection
               <p>ИНН / КПП 6163073630 / 616301001</p>
               <p>ОГРН: 1056163019131</p>
             </div>
+
+            <div>
+              <p className="font-semibold text-white">ООО «Ветеран. Цифровые решения»</p>
+              <p>ИНН / КПП 6166134673 / 616601001</p>
+              <p>ОГРН: 1266100011022</p>
+            </div>
           </div>
           <div className="space-y-4 body-text">
             <div>
