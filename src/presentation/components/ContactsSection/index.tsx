@@ -14,10 +14,10 @@ export function ContactsSection({ className, contentClassName }: ContactsSection
           <div>
             <p className="body-text">Телефон</p>
             <a
-              href="tel:+79896336799"
+              href="tel:+79198993508"
               className="mt-2 block text-lg font-semibold text-highlight transition hover:text-highlight/80"
             >
-              8-989-633-67-99
+              8-919-899-35-08
             </a>
             <p className="mt-6 body-text">Email</p>
             <a href="mailto:ceo@гк-ветеран.рф" className="mt-2 block text-lg font-semibold text-highlight">
