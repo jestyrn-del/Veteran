@@ -20,8 +20,8 @@ export function ContactsSection({ className, contentClassName }: ContactsSection
               8-919-899-35-08
             </a>
             <p className="mt-6 body-text">Email</p>
-            <a href="mailto:ceo@гк-ветеран.рф" className="mt-2 block text-lg font-semibold text-highlight">
-              ceo@гк-ветеран.рф
+            <a href="mailto:ceo@gk-veteran.ru" className="mt-2 block text-lg font-semibold text-highlight">
+              ceo@gk-veteran.ru
             </a>
             <p className="mt-6 body-text">Юридический адрес</p>
             <p className="mt-2 text-lg font-semibold text-white">
@@ -45,7 +45,7 @@ export function ContactsSection({ className, contentClassName }: ContactsSection
           </div>
         </div>
 
-        <p className="mt-10 text-xs text-white/40">© {currentYear} Экосистема «Ветеран». Все права защищены.</p>
+        <p className="mt-10 text-xs text-white/40">© {currentYear} ГК «Ветеран». Все права защищены.</p>
       </div>
     </footer>
   )
